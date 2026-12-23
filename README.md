@@ -1,56 +1,84 @@
-# Projeto ICD 2024/2025
- 
-# Análise dos Fatores Determinantes da Felicidade e Bem-Estar Emocional
+# Determinants of Happiness and Emotional Well-being: A Bibliometric and NLP Analysis of the Scientific Literature
 
-Este estudo tem como principal objetivo analisar os fatores determinantes da felicidade e do bem-estar emocional utilizando métodos avançados de ciências de dados para analisar publicações científicas acerca do tema.
+Group project for the course *Introdução à Ciência de Dados* (Introduction to Data Science), MSc in Data Science for Social Sciences, University of Aveiro, 2024/2025.
 
-## Objetivo do Estudo
+## About the project
 
-O estudo foi dividido em duas fases principais:
+Happiness and emotional well-being are studied across psychology, economics, health and education. This project maps that literature: how it has grown, who publishes it, and which themes and factors the articles discuss most.
 
-1. **Recolha de Artigos Científicos**:
-   - Foram recolhidos artigos científicos do repositório **Scopus**.
-   - Realizou-se uma análise bibliométrica utilizando a linguagem **Python** e os outputs do software **VOSviewer**.
+The analysis is based on **2,165 open-access publications** (2,050 of them journal articles) retrieved from **Scopus** with the query:
 
-2. **Processamento de Linguagem Natural (NLP) e Modelação**:
-   - Foram aplicadas técnicas de **Processamento de Linguagem Natural** (NLP) para analisar o conteúdo dos artigos.
-   - O objetivo foi identificar os fatores-chave que influenciam a felicidade dos indivíduos.
+```
+("happiness" OR "emotional well-being" OR "life satisfaction")
+AND ("determinants" OR "predictors" OR "factors")
+```
 
-## Resultados Interativos
+limited to publications from 2009 to 2024, in English, in the Social Sciences, in their final publication stage.
 
-- **Dashboard Interativo**: 
-  - Foi desenvolvido um **dashboard interativo** para a visualização dinâmica dos principais resultados da análise.
-  - O dashboard oferece uma visão detalhada dos dados, facilitando a interpretação dos resultados encontrados.
+The work had three stages:
 
-## Contribuição Multidisciplinar
+1. **Bibliometric analysis** (Python and VOSviewer): publications per year, keyword co-occurrence map, most frequent author keywords, most cited documents, and most productive authors and institutions.
+2. **Text analysis of the abstracts (NLP):**
+   - pre-processing: removal of duplicates, URLs, HTML tags, punctuation, numbers, stopwords and rare or short words; lower-casing, tokenisation and lemmatisation (NLTK);
+   - exploration: Bag of Words, bigrams, TF-IDF and part-of-speech tagging, with word clouds;
+   - topic modelling with **Latent Dirichlet Allocation** (gensim), with the number of topics chosen by the coherence score (c_v);
+   - **K-means clustering** of the documents by their topic distributions (k chosen with the elbow method), visualised with PCA;
+   - topic trends over time and a sentiment analysis of the abstracts (TextBlob).
+3. **Interactive dashboard** built with **Streamlit**, presenting the main results.
 
-Este trabalho destaca a natureza **multifacetada da felicidade** e a abrangência do tema, demonstrando a importância de abordagens **multidisciplinares** para compreender algo tão complexo quanto a **mente do ser humano**.
+## Main findings
 
-## Tecnologias Utilizadas
+- The number of publications grows from 12 in 2009 to 340 in 2023, more steeply from 2018 and again from 2020, when the COVID-19 pandemic brought more attention to mental health. "covid19 pandemic" is the most frequent bigram in the abstracts.
+- The most frequent terms in the abstracts include *relationship*, *school*, *family*, *work*, *age* and *stress*.
+- LDA identified five topics:
 
-- **Python**: Linguagem principal para análise de dados e bibliometria.
-- **VOSviewer**: Software utilizado para visualização e análise bibliométrica.
-- **Processamento de Linguagem Natural (NLP)**: Técnicas aplicadas para a análise de textos.
-- **Dashboard Interativo**: Desenvolvimento de uma interface interativa para visualização de resultados.
+  | Topic | Main terms | Theme |
+  |---|---|---|
+  | 1 | age, marital, stress, relationship, discrimination, abuse, work | Personal relationships, stress and adverse experiences |
+  | 2 | anxiety, depression, stress, youth, caregivers, community | Mental health of young people and community support |
+  | 3 | work, children, pregnancy, conflict, family, career | Work–family balance |
+  | 4 | learning, school, environment, personality, strengths, emotions | School environment and personal development |
+  | 5 | adolescents, school, income, religiosity, university, motivation | Adolescents, education and socio-economic factors |
 
-## Como Executar o Projeto
+- Overall, the literature associates happiness with several groups of factors at once (relationships, mental health, work and education, socio-economic conditions), which supports a multidimensional reading of well-being.
 
-Para garantir a reprodutibilidade e facilitar a execução do projeto, siga as instruções abaixo:
+These results describe what the literature studies, not causal effects: a factor that appears often in the abstracts is a frequent research topic, not necessarily the strongest determinant of happiness. The sentiment analysis uses a general-purpose lexicon (TextBlob), so it describes the tone of the abstracts and should be read with caution.
 
-1. **Configuração do Ambiente**:
-   - Crie um ambiente Conda com as dependências necessárias. Utilize o arquivo `environment.yml` para facilitar a instalação.
-   
-2. **Instalação das Dependências**:
-   - Utilize o comando `pip install -r requirements.txt` para instalar as dependências listadas no arquivo `requirements.txt`.
+## Repository contents
 
-3. **Execução do Código**:
-   - Após a instalação das dependências, execute os notebooks Jupyter para explorar os dados e visualizar os resultados.
+| File | Content |
+|---|---|
+| `ProjetoICD_AnaliseBibliometrica.ipynb` | Bibliometric analysis |
+| `ProjetoICD_NLP.ipynb` | Pre-processing, text analysis, LDA, clustering, trends and sentiment |
+| `ProjetoICD_AnaliseBibliometrica.html`, `ProjetoICD_NLP.html` | The two notebooks exported with their outputs, readable without running the code |
+| `dashboard.py` | Streamlit dashboard |
+| `scopus.csv` | Scopus export (2,165 records) |
+| `scopus_normalizado.csv` | Processed data used by the dashboard (2,163 records after removing duplicates) |
 
-4. **Dashboard**:
-   - O dashboard interativo pode ser executado localmente para explorar os resultados de forma dinâmica.
+## How to run
 
----
+Install the dependencies (Python 3.10 or later recommended):
 
-## Autores: Catarina Fernandes, Fátima Rbaibi, Isabela Alves 
+```
+pip install pandas numpy matplotlib seaborn plotly scikit-learn nltk gensim pyLDAvis wordcloud textblob streamlit altair geopy jupyter
+```
 
+Run the notebooks with Jupyter, first the bibliometric analysis and then the NLP notebook. To open the dashboard, from the folder that contains `dashboard.py` and the two CSV files:
 
+```
+streamlit run dashboard.py
+```
+
+The keyword co-occurrence map is embedded from VOSviewer Online and needs an internet connection.
+
+## Tools
+
+Python (pandas, NLTK, gensim, pyLDAvis, scikit-learn, TextBlob, matplotlib, seaborn, plotly, wordcloud), VOSviewer, Streamlit, Jupyter.
+
+## Authors
+
+Catarina Fernandes, Fátima Rbaibi and Isabela Alves.
+
+## Data
+
+The article metadata come from Scopus (Elsevier) and are subject to its terms of use.
