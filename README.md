@@ -52,8 +52,6 @@ These results describe what the literature studies, not causal effects: a factor
 | `ProjetoICD_NLP.ipynb` | Pre-processing, text analysis, LDA, clustering, trends and sentiment |
 | `ProjetoICD_AnaliseBibliometrica.html`, `ProjetoICD_NLP.html` | The two notebooks exported with their outputs, readable without running the code |
 | `dashboard.py` | Streamlit dashboard |
-| `scopus.csv` | Scopus export (2,165 records) |
-| `scopus_normalizado.csv` | Processed data used by the dashboard (2,163 records after removing duplicates) |
 
 ## How to run
 
@@ -63,7 +61,11 @@ Install the dependencies (Python 3.10 or later recommended):
 pip install pandas numpy matplotlib seaborn plotly scikit-learn nltk gensim pyLDAvis wordcloud textblob streamlit altair geopy jupyter
 ```
 
-Run the notebooks with Jupyter, first the bibliometric analysis and then the NLP notebook. To open the dashboard, from the folder that contains `dashboard.py` and the two CSV files:
+The data are not included in this repository (see *Data* below). To reproduce the analysis:
+
+1. Run the Scopus query above with the same filters and export the results as CSV, saved as `scopus.csv` in the project folder.
+2. Run the notebooks with Jupyter, first the bibliometric analysis and then the NLP notebook. The NLP notebook creates the processed file used by the dashboard; save it as `scopus_normalizado.csv`.
+3. To open the dashboard, from the folder that contains `dashboard.py` and the two CSV files:
 
 ```
 streamlit run dashboard.py
@@ -81,4 +83,4 @@ Catarina Fernandes, Fátima Rbaibi and Isabela Alves.
 
 ## Data
 
-The article metadata come from Scopus (Elsevier) and are subject to its terms of use.
+The article metadata come from Scopus (Elsevier) and are subject to its terms of use, so the raw export (`scopus.csv`, 2,165 records) and the processed file (`scopus_normalizado.csv`, 2,163 records after removing duplicates) are not published here. The query and filters above allow the dataset to be retrieved again; a new export may differ slightly, because Scopus is updated continuously. The HTML files show all the outputs of the original run.
